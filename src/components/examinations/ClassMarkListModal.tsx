@@ -64,9 +64,10 @@ export default function ClassMarkListModal({
     const loadingToast = toast.loading("Generating class results spreadsheet...");
     try {
       const response = await apiClient.get(
-        `/examinations/${examinationId}/results/export/excel?class_name=${selectedClass}`,
-        { responseType: "blob" }
+        `/examinations/${examinationId}/results/export/excel`,
+        { responseType: "blob", params: { class_name: selectedClass } }
       );
+
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement("a");
       link.href = url;
@@ -102,8 +103,8 @@ export default function ClassMarkListModal({
     const loadingToast = toast.loading("Generating printable class tabulation PDF...");
     try {
       const response = await apiClient.get(
-        `/examinations/${examinationId}/results/export/pdf?class_name=${selectedClass}`,
-        { responseType: "blob" }
+        `/examinations/${examinationId}/results/export/pdf`,
+        { responseType: "blob", params: { class_name: selectedClass } }
       );
       const url = window.URL.createObjectURL(new Blob([response.data], { type: "application/pdf" }));
       const link = document.createElement("a");
@@ -175,8 +176,8 @@ export default function ClassMarkListModal({
                     key={cls.value}
                     onClick={() => setSelectedClass(cls.value)}
                     className={`px-2.5 sm:px-3 py-1 rounded text-xs font-semibold whitespace-nowrap transition-all ${isSelected
-                        ? "bg-neutral-900 text-white"
-                        : "bg-white text-neutral-700 hover:bg-neutral-200 border border-neutral-200"
+                      ? "bg-neutral-900 text-white"
+                      : "bg-white text-neutral-700 hover:bg-neutral-200 border border-neutral-200"
                       }`}
                   >
                     {cls.label}
@@ -339,8 +340,8 @@ export default function ClassMarkListModal({
                             resRecord.is_complete ? (
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${resRecord.is_passed
-                                    ? "bg-neutral-100 text-neutral-900 border border-neutral-300"
-                                    : "bg-red-50 text-red-700 border border-red-200"
+                                  ? "bg-neutral-100 text-neutral-900 border border-neutral-300"
+                                  : "bg-red-50 text-red-700 border border-red-200"
                                   }`}
                               >
                                 {resRecord.is_passed ? "PASSED" : "FAILED"}
